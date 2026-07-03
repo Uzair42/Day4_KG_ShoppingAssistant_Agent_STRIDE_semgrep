@@ -25,6 +25,19 @@ from google.genai import Client
 from pydantic import BaseModel, Field, field_validator
 
 import os
+from pathlib import Path
+
+# Load environment variables from app/.env if it exists
+env_path = Path(__file__).parent / ".env"
+if env_path.exists():
+    with open(env_path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if "=" in line:
+                key, val = line.split("=", 1)
+                os.environ[key.strip()] = val.strip()
 
 # In-memory store for single-use discount codes.
 # Ensuring they can only be redeemed once and requiring a registered user ID.
