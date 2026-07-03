@@ -42,7 +42,7 @@ This project showcases how to "shift security left" by integrating automated loc
 ## 🛠️ Project Structure
 
 ```
-shopping-assistant/
+secure-agent-lab/ (Git Repository Root)
 ├── .agents/
 │   ├── CONTEXT.md               # Secure coding standards & TDD planning gate instructions
 │   ├── hooks.json               # PreToolUse hooks configuration
